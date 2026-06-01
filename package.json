@@ -88,7 +88,7 @@
     "vite": "7.3.1",
     "vite-plugin-svgr": "4.3.0",
     "vite-tsconfig-paths": "5.1.4",
-    "vitest": "3.2.4",
+    "vitest": "4.1.0",
     "vscode-ws-jsonrpc": "2.0.1",
     "web-vitals": "0.2.4"
   },
