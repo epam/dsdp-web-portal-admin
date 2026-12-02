@@ -4,7 +4,7 @@ import React, {
   useState,
 } from 'react';
 import { useForm, FormProvider, useWatch } from 'react-hook-form';
-import { useParams, useLocation, useNavigate } from 'react-router';
+import { useParams, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { makeStyles, MenuItem, MenuList } from '@material-ui/core';
 import zIndex from '@material-ui/core/styles/zIndex';
@@ -34,6 +34,7 @@ import {
 import { X_PATH } from 'constants/xPath';
 import useVersion from 'hooks/useVersion';
 import { getRoutePathWithVersion, isMaster as isMasterVersion } from 'utils/versions';
+import { stripApiUrl } from 'utils';
 import useEntityMode from 'hooks/useEntityMode';
 import FormPayload from 'components/FormManagement/FormPayload';
 import { ERROR_TYPE } from '#shared/types/common';
@@ -71,7 +72,6 @@ export default function EditFormPage() {
   const { versionId, createVersion, versionCreateIsLoading } = useVersion();
   const [changesDestinationVersionId, setChangesDestinationVersionId] = useState<string>(versionId);
   const params = useParams<Params>();
-  const locations = useLocation();
   const classes = useStyles();
   const dispatch = useDispatch();
   const updateFormIsLoading = useSelector(selectUpdateFormIsLoading);
@@ -85,7 +85,7 @@ export default function EditFormPage() {
   const isMaster = isMasterVersion(versionId);
   const isLoading = getFormByNameIsLoading || updateFormIsLoading || versionCreateIsLoading || deleteFormIsLoading
     || exportFormIsLoading;
-  const isReadOnlyMode = locations.pathname.includes('preview');
+  const isReadOnlyMode = formMode === FormModeCode.preview;
 
   const methods = useForm({
     mode: 'all',
@@ -103,6 +103,8 @@ export default function EditFormPage() {
       },
       roles: [''],
       showOnCardList: false,
+      icon: '',
+      description: '',
     },
   });
   methods.register('title', isRequiredRules());
@@ -126,13 +128,15 @@ export default function EditFormPage() {
   useEffect(() => {
     if (formData) {
       const {
-        title, path, type = FormType.form, roles = [''], showOnCardList = false,
+        title, path, type = FormType.form, roles = [''], showOnCardList = false, icon = '', description = '',
       } = formData;
       setValue('title', title);
       setValue('path', path);
       setValue('type', { value: type, label: type });
       setValue('roles', roles);
       setValue('showOnCardList', showOnCardList);
+      setValue('icon', icon);
+      setValue('description', description);
       setValue('formSchema', formData);
     }
   }, [setValue, formData]);
@@ -146,11 +150,15 @@ export default function EditFormPage() {
 
   const onSubmit = useCallback((data: FormDetails) => {
     const {
-      path, title, type, roles, showOnCardList, formSchema, jsonSchemeIsInValid,
+      path, title, type, roles, showOnCardList, icon, description, formSchema, jsonSchemeIsInValid,
     } = data;
     const cardsValue = isFormTypeCard(type.value)
-      ? { roles, showOnCardList }
-      : { roles: [], showOnCardList: false };
+      ? {
+        roles, showOnCardList, icon: stripApiUrl(icon), description,
+      }
+      : {
+        roles: [], showOnCardList: false, icon: '', description: '',
+      };
 
     const isFormFieldsValid = isDirty ? formStateIsValid : true;
 

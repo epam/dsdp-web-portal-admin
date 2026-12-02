@@ -64,9 +64,9 @@ describe('Sidenav', () => {
     expect(screen.getByText('nav.regulationTranslations')).toBeInTheDocument();
   });
 
-  it('should hide organizational structure section for global region', () => {
+  it('should hide organizational structure section for az region', () => {
     global.ENVIRONMENT_VARIABLES = {
-      region: 'global',
+      region: 'az',
       apiUrl: '',
       signWidgetUrl: '',
       supportedLanguages: ['en', 'uk'],
@@ -79,9 +79,9 @@ describe('Sidenav', () => {
     expect(screen.queryByText('nav.userManagement')).not.toBeInTheDocument();
   });
 
-  it('should show organizational structure section for non-global region', () => {
+  it('should show organizational structure section for global region', () => {
     global.ENVIRONMENT_VARIABLES = {
-      region: 'other-region',
+      region: 'global',
       apiUrl: '',
       signWidgetUrl: '',
       supportedLanguages: ['en', 'uk'],

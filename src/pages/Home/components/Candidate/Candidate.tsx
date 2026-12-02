@@ -21,6 +21,8 @@ import {
 } from 'store/versions/slice';
 import useVersion from 'hooks/useVersion';
 import { X_PATH } from 'constants/xPath';
+import { BASIC_VERSION_CHANGE_TYPES, Feature } from 'constants/features';
+import { isFeatureEnabled } from 'utils/features';
 import CheckListItem from 'components/CheckListItem';
 import { VersionCheckResult, VersionsChange, VersionChangeType } from 'types/versions';
 import ColoredBox from '#web-components/components/ColoredBox';
@@ -41,7 +43,12 @@ const useStyles = makeStyles(styles, { name: 'Candidate' });
 export default function Candidate() {
   const dispatch = useDispatch();
   const candidate = useSelector(selectCandidate);
-  const changes = useSelector(selectCandidateChanges);
+  const candidateChanges = useSelector(selectCandidateChanges);
+  const changes = useMemo(() => (
+    isFeatureEnabled(Feature.allVersionChangeTypes)
+      ? candidateChanges
+      : candidateChanges.filter(([key]) => BASIC_VERSION_CHANGE_TYPES.includes(key))
+  ), [candidateChanges]);
   const { versionId } = useVersion();
   const classes = useStyles();
   const { t, i18n } = useTranslation('pages', { keyPrefix: 'home' });
@@ -112,11 +119,6 @@ export default function Candidate() {
   window.open(url, '_blank', 'noopener,noreferrer');
 
   }, [versionId]);
-
-  const ALLOWED = new Set([
-    "changedForms",
-    "changedBusinessProcesses",
-  ]);
 
   return (
     <>
@@ -214,9 +216,7 @@ export default function Candidate() {
       {hasChanges ? (
         <Box>
           {
-            changes
-            .filter(([key]) => ALLOWED.has(key))
-            .map(([key, value]) => (
+            changes.map(([key, value]) => (
               value?.length
                 ? (
                   <CandidateChanges

@@ -14,6 +14,7 @@ import {
   selectSettings,
 } from 'store/settings';
 import { emailBlacklistValidator } from 'utils/formControls';
+import { Settings } from 'types/settings';
 import CommonLayout from 'components/Layouts/CommonLayout';
 import { EMAIL_PATTERN } from '#shared/constants/formControls';
 import Input from '#web-components/components/FormControls/Input';
@@ -24,6 +25,10 @@ import styles from './MailSettings.styles';
 
 const useStyles = makeStyles(styles, { name: 'GlobalSettings' });
 
+type MailSettingsForm = Pick<Settings, 'title' | 'titleFull' | 'supportEmail' | 'blacklistedDomains'> & {
+  theme?: string;
+};
+
 export default function MailSettingsPage() {
   const classes = useStyles();
   const isLoading = useSelector(selectSettingsIsLoading);
@@ -32,19 +37,14 @@ export default function MailSettingsPage() {
   const { versionId } = useVersion();
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation('pages', { keyPrefix: 'globalSettings' });
-  const themeItems = [
-    { value: 'OSDefaultLight', label: t('text.OS_Default_Light') },
-    { value: 'DiiaLight', label: t('text.Diia_Light') },
-  ].filter((item) => (ENVIRONMENT_VARIABLES.region !== 'global' || item.value !== 'DiiaLight'));
   const {
     control, handleSubmit, setValue, formState: { errors },
-  } = useForm({
+  } = useForm<MailSettingsForm>({
     shouldUnregister: true,
     defaultValues: {
       supportEmail: '',
       titleFull: '',
       title: '',
-      theme: themeItems[0].value,
       blacklistedDomains: [] as (string[] | null),
     },
   });

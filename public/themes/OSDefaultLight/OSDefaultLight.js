@@ -109,10 +109,20 @@ var APPLICATION_THEME = {
    "fontSize": "18px",
    "lineHeight": "24px"
   },
+  "accentBigMedium": {
+   "fontFamily": "NotoSans-Medium",
+   "fontSize": "18px",
+   "lineHeight": "30px"
+  },
   "accentBigCompact": {
    "fontFamily": "NotoSans-SemiBold",
    "fontSize": "18px",
    "lineHeight": "28px"
+  },
+  "accentMedium": {
+   "fontFamily": "NotoSans-Medium",
+   "fontSize": "18px",
+   "lineHeight": "24px"
   },
   "accentRegular": {
    "fontFamily": "NotoSans-SemiBold",
@@ -146,6 +156,12 @@ var APPLICATION_THEME = {
   },
   "linkRegular": {
    "fontFamily": "NotoSans-Regular",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "textDecoration": "underline"
+  },
+  "linkMedium": {
+   "fontFamily": "NotoSans-Medium",
    "fontSize": "16px",
    "lineHeight": "24px",
    "textDecoration": "underline"
@@ -199,6 +215,8 @@ var APPLICATION_THEME = {
   }
  },
  "borders": {
+  "radius5": 30,
+  "radius4": 24,
   "radius3": 18,
   "radius2": 12,
   "radius1": 6,
@@ -275,6 +293,7 @@ var APPLICATION_THEME = {
    "orange500": "#E36702",
    "orange100": "#FFF1E6",
    "yellow500": "#FDBE02",
+   "yellow300": "#DEBE21",
    "yellow100": "#FFF2CC",
    "green500": "#2BA377",
    "green100": "#F0FFF9",

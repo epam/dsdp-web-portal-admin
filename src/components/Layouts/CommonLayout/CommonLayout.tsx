@@ -24,6 +24,7 @@ import InlineButton from '#web-components/components/InlineButton';
 import LanguageSwitcher from '#web-components/components/LanguageSwitcher';
 import { ArrowLeftIcon } from '#web-components/components/Icons';
 import { useTranslation } from 'react-i18next';
+import { getSupportedLanguages } from 'utils/features';
 import styles from './CommonLayout.styles';
 
 const useStyles = makeStyles(styles, { name: 'CommonLayout' });
@@ -57,7 +58,7 @@ export default function CommonLayout({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { versionIsLoading, createVersion } = useVersion();
   const criticalError = useSelector(selectorAsyncActionCriticalErrors);
-  const languageList = ENVIRONMENT_VARIABLES.supportedLanguages;
+  const languageList = getSupportedLanguages(ENVIRONMENT_VARIABLES.supportedLanguages);
 
   const handleChangeLanguage = useCallback((lang: string) => {
     i18n.changeLanguage(lang);

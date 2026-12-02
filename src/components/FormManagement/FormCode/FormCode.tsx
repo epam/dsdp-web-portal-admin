@@ -26,15 +26,25 @@ export default function FormCode({ isReadOnly }: FormCodeProps) {
     type: typeValue,
     roles: rolesValue,
     showOnCardList: showOnCardListValue,
+    icon: iconValue,
+    description: descriptionValue,
   } = getValues();
   const isJsonValid = watch('jsonSchemeIsInValid');
   let { formSchema: formSchemaValue } = getValues();
 
   if (isFormTypeCard(typeValue.value)) {
-    formSchemaValue = { ...formSchemaValue, roles: rolesValue, showOnCardList: showOnCardListValue };
+    formSchemaValue = {
+      ...formSchemaValue,
+      roles: rolesValue,
+      showOnCardList: showOnCardListValue,
+      icon: iconValue,
+      description: descriptionValue,
+    };
   } else {
     delete formSchemaValue?.roles;
     delete formSchemaValue?.showOnCardList;
+    delete formSchemaValue?.icon;
+    delete formSchemaValue?.description;
   }
 
   const fullJson = useMemo(() => JSON.stringify({
@@ -58,7 +68,7 @@ export default function FormCode({ isReadOnly }: FormCodeProps) {
   const onChange = useCallback((controllerOnChange) => (value: string | number | undefined | null) => {
     try {
       const {
-        title, path, type, roles, showOnCardList, ...formSchema
+        title, path, type, roles, showOnCardList, icon, description, ...formSchema
       } = JSON.parse(value as string);
       setValue('formSchema', formSchema);
       setValue('title', title, { shouldDirty: true, shouldValidate: true });
@@ -66,6 +76,8 @@ export default function FormCode({ isReadOnly }: FormCodeProps) {
       setValue('type', { value: type, label: type });
       setValue('roles', roles);
       setValue('showOnCardList', showOnCardList);
+      setValue('icon', icon);
+      setValue('description', description);
       setValue('jsonSchemeIsInValid', false);
     } catch {
       setValue('jsonSchemeIsInValid', true);

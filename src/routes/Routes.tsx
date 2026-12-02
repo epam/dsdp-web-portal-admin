@@ -16,6 +16,7 @@ import ErrorPage from 'pages/Error';
 import EditForm from 'pages/EditForm';
 import EditProcess from 'pages/EditProcess';
 import Users from 'pages/UserList';
+import ImportUsers from 'pages/ImportUsers';
 import ImportUsersSuccess from 'pages/ImportUsersSuccess';
 import HomePage from 'pages/Home';
 import ProcessListPage from 'pages/ProcessList';
@@ -27,6 +28,8 @@ import Loader from 'components/Loader';
 import I18nList from 'pages/I18nList';
 import Notifications from 'components/Notifications';
 import { MASTER_VERSION_ID } from 'constants/common';
+import { Feature } from 'constants/features';
+import { isFeatureEnabled } from 'utils/features';
 import PrivateRoute from './PrivateRoute';
 import { isAvoidAuth } from '../api';
 import '#shared/utils/ensureRouterBaseName';
@@ -83,6 +86,9 @@ const router = createBrowserRouter(
         <Route path={ROUTES.READ_ONLY_PROCESS} element={<EditProcess />} />
         <Route path={ROUTES.CREATE_PROCESS} element={<CreateProcess />} />
         <Route path={ROUTES.USERS} element={<Users />} />
+        {isFeatureEnabled(Feature.importUsers) && (
+          <Route path={ROUTES.IMPORT_USERS} element={<ImportUsers />} />
+        )}
         <Route path={ROUTES.IMPORT_USERS_SUCCESS} element={<ImportUsersSuccess />} />
         <Route path={ROUTES.I18N_LIST} element={<I18nList />} />
       </Route>

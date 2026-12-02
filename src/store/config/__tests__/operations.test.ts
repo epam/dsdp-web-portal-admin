@@ -1,5 +1,5 @@
 import {
-  vi, describe, expect, it, beforeEach,
+  vi, describe, expect, it, beforeEach, afterEach,
 } from 'vitest';
 import { notify } from 'reapop';
 import { TestScheduler } from 'rxjs/testing';
@@ -55,6 +55,55 @@ describe('Config operations', () => {
             type: getBpModelerTemplatesSuccess.type,
             payload: [],
           },
+        });
+      });
+    });
+    describe('extended templates by region', () => {
+      const originalEnvironmentVariables = global.ENVIRONMENT_VARIABLES;
+      const templates = [
+        { id: 'userTaskTemplate', name: 'User task' },
+        { id: 'dataFactoryConnectorCreateDelegate', name: 'Create entity in data factory' },
+      ];
+
+      afterEach(() => {
+        global.ENVIRONMENT_VARIABLES = originalEnvironmentVariables;
+      });
+
+      it('should drop extended templates for az region', () => {
+        global.ENVIRONMENT_VARIABLES = { ...originalEnvironmentVariables, region: 'az' };
+
+        testScheduler.run(({ hot, cold, expectObservable }) => {
+          getBpModelerTemplatesMock.mockReturnValue(cold('--a', { a: { response: templates } } as any));
+          const action$ = hot('-a', {
+            a: { type: getBpModelerTemplatesRequest.type },
+          }) as any;
+          const output$ = getBpModelerTemplatesEpic(action$);
+
+          expectObservable(output$).toBe('---a', {
+            a: {
+              type: getBpModelerTemplatesSuccess.type,
+              payload: [templates[0]],
+            },
+          });
+        });
+      });
+
+      it('should keep extended templates for global region', () => {
+        global.ENVIRONMENT_VARIABLES = { ...originalEnvironmentVariables, region: 'global' };
+
+        testScheduler.run(({ hot, cold, expectObservable }) => {
+          getBpModelerTemplatesMock.mockReturnValue(cold('--a', { a: { response: templates } } as any));
+          const action$ = hot('-a', {
+            a: { type: getBpModelerTemplatesRequest.type },
+          }) as any;
+          const output$ = getBpModelerTemplatesEpic(action$);
+
+          expectObservable(output$).toBe('---a', {
+            a: {
+              type: getBpModelerTemplatesSuccess.type,
+              payload: templates,
+            },
+          });
         });
       });
     });

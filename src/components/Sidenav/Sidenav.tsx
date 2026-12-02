@@ -6,7 +6,8 @@ import { NavLink as RouterNavLink, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from 'constants/routes';
 import { getRoutePathWithVersion } from 'utils/versions';
-import { isGlobal } from 'utils/region';
+import { isFeatureEnabled } from 'utils/features';
+import { Feature } from 'constants/features';
 import useVersion from 'hooks/useVersion';
 
 import NavLink from '#web-components/components/Navbar/components/NavLink';
@@ -19,7 +20,7 @@ const useStyles = makeStyles(styles, { name: 'Sidenav' });
 
 type NavLinks = {
   title: string;
-  hideForGlobal?: boolean;
+  feature?: Feature;
   items: Array<{
     title: string;
     path: string;
@@ -39,7 +40,7 @@ const NAV_LINKS: NavLinks[] = [
   },
   {
     title: 'nav.organizationalStructure',
-    hideForGlobal: true,
+    feature: Feature.userManagement,
     items: [
       {
         title: 'nav.userManagement',
@@ -83,9 +84,7 @@ export default function Sidenav() {
   const pathnameSplit = location.pathname.split('/');
   const path = pathnameSplit.length ? pathnameSplit[pathnameSplit.length - 1] : pathnameSplit[0];
 
-  const navLinks = isGlobal(ENVIRONMENT_VARIABLES.region)
-    ? NAV_LINKS.filter(({ hideForGlobal }) => !hideForGlobal)
-    : NAV_LINKS;
+  const navLinks = NAV_LINKS.filter(({ feature }) => !feature || isFeatureEnabled(feature));
 
   return (
     <>

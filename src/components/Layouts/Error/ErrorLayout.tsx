@@ -15,6 +15,7 @@ import { ErrorInfo } from '#shared/types/common';
 import LanguageSwitcher from '#web-components/components/LanguageSwitcher';
 import { getRegistryTitle, getRegistryTitleFull } from '#shared/utils/registrySettings';
 import useAuthentication from 'hooks/useAuthentication';
+import { getSupportedLanguages } from 'utils/features';
 import { useNavigate } from 'react-router';
 import ErrorNavLink from '../../ErrorBoundary/components';
 
@@ -33,7 +34,7 @@ export default function ErrorLayout({ error: errorProps }: ErrorLayoutProps) {
   const { versionId } = useVersion();
   const registryTitle = getRegistryTitle(REGISTRY_SETTINGS, i18n);
   const registryTitleFull = getRegistryTitleFull(REGISTRY_SETTINGS, i18n);
-  const languageList = ENVIRONMENT_VARIABLES.supportedLanguages;
+  const languageList = getSupportedLanguages(ENVIRONMENT_VARIABLES.supportedLanguages);
   const authentication = useAuthentication();
 
   const handleChangeLanguage = useCallback((lang: string) => {

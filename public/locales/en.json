@@ -276,6 +276,8 @@
         "type": "Form type",
         "roles": "Roles",
         "showOnCardList": "Show on list of cards",
+        "icon": "Icon",
+        "description": "Description",
         "addRole": "Add role",
         "enterRoleName": "Enter a role name"
       },
@@ -643,9 +645,7 @@
         "registry": "Registry name",
         "registryNameDescription": "The full name is the official legal name of the registry. It is used in official correspondence, documents, user portal footers, etc. The abbreviated name is used in informal communication, as well as where there is not enough space for the full name, for example, at the top of user portals.",
         "theme": "Interface theme",
-        "themeDescription": "The selected theme applies to all portals (Citizen portal, Officer portal, Digital Services Development Platform). It does not affect the Control Plane interface.",
-        "OS_Default_Light": "Opensource UI",
-        "Diia_Light": "Diia Light"
+        "themeDescription": "The selected theme applies to all portals (Citizen portal, Officer portal, Digital Services Development Platform). It does not affect the Control Plane interface."
       },
       "fields": {
         "supportAddress": "Support email address",

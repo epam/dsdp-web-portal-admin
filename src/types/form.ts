@@ -21,6 +21,8 @@ export interface FormDetails {
   type: { value: FormType, label: FormType };
   roles: string[];
   showOnCardList: boolean;
+  icon: string;
+  description: string;
   formSchema: Form,
   jsonScheme?: string,
   jsonSchemeIsInValid?: boolean,

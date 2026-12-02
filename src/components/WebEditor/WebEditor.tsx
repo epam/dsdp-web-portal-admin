@@ -1,7 +1,8 @@
 import React, { useRef, useEffect } from 'react';
 import * as monaco from 'monaco-editor';
 import { LANGUAGES } from 'types/common';
-import { isGlobal } from 'utils/region';
+import { Feature } from 'constants/features';
+import { isFeatureEnabled } from 'utils/features';
 
 import { registerGroovyLanguageForMonaco } from './languages/groovy';
 import LanguageServer from './LanguageServer.service';
@@ -95,7 +96,7 @@ export default function WebEditor({
   }, [language]);
 
   useEffect(() => {
-    const groovyProvider = registerGroovyLanguageForMonaco(isGlobal(ENVIRONMENT_VARIABLES.region));
+    const groovyProvider = registerGroovyLanguageForMonaco(!isFeatureEnabled(Feature.extendedGroovySuggestions));
     return () => {
       groovyProvider.dispose();
     };

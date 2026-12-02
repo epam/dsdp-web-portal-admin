@@ -35,7 +35,7 @@ export default function FormPreview() {
       [FORM_RENDERER_NS, REGULATION_NS],
       ENVIRONMENT_VARIABLES.supportedLanguages,
     ),
-    t: i18n.getFixedT(i18n.language, [FORM_RENDERER_NS, SERVER_MESSAGES_NS]),
+    t: i18n.getFixedT(i18n.language, [FORM_RENDERER_NS, SERVER_MESSAGES_NS, REGULATION_NS]),
     language: i18n.language,
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [i18n, i18n.language]);
@@ -52,7 +52,7 @@ export default function FormPreview() {
   return (
     <div className={classes.root}>
       <Form
-        // fileServiceNonSupport
+        disableFileDownload
         components={removeCustomClass(components)}
         submissionData={formPayload}
         language={i18n.language}

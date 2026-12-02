@@ -1,15 +1,17 @@
 import {
-  OSDefaultLight as defaultTheme,
+  DRDPLight as defaultTheme,
 } from '#web-components/styles';
 import { createMuiTheme } from '#web-components/exports/theme';
 import { ThemeFlags } from '#web-components/types/theme';
 import createBreakpoints from '#web-components/styles/createBreakpoints';
 
 export default () => {
-  const theme = (APPLICATION_THEME as typeof defaultTheme)?.colors
+  const isRegistryThemeLoaded = !!(APPLICATION_THEME as typeof defaultTheme)?.colors;
+  const theme = isRegistryThemeLoaded
     ? (APPLICATION_THEME as typeof defaultTheme)
     : defaultTheme;
-  const themeName = REGISTRY_ENVIRONMENT_VARIABLES.theme || 'OSDefaultLight';
+  // Fonts must come from the theme actually in use: if the registry theme failed to load, fall back to the default one
+  const themeName = (isRegistryThemeLoaded && REGISTRY_ENVIRONMENT_VARIABLES.theme) || 'DRDPLight';
   const themeUrl = `${import.meta.env.BASE_URL}/themes/${themeName}`;
 
   const breakpoints = createBreakpoints({

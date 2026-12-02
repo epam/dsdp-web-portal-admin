@@ -31,6 +31,11 @@ export function formatFormForExport(form: Form): ExportForm {
   return cleanForm as ExportForm;
 }
 
+export function stripApiUrl(url?: string): string {
+  // eslint-disable-next-line no-template-curly-in-string
+  return (url?.trim() || '').replace(/^(\$\{API_URL\}|https?:\/\/[^/]+)/, '');
+}
+
 export const createFieldCopy = (field?: string) => { return field ? `Copy_${field}` : ''; };
 
 // in <componentName>Preview we store customized component, in <componentName> we store legacy component,

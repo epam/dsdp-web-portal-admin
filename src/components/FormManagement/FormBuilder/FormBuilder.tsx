@@ -11,13 +11,17 @@ import { Form } from 'types/form';
 import { createBuilderAndPreviewComponents } from 'utils';
 import { COMPONENTS_WITH_OLD_VIEW_IN_BUILDER } from 'constants/formBuilder';
 import { removeCustomClass } from 'utils/form';
-import { checkUniqueKeys } from '#web-components/utils/form';
+import { Feature } from 'constants/features';
+import { isFeatureEnabled } from 'utils/features';
 
 import FormInvalidJson from 'components/FormManagement/FormInvalidJson';
 import FormInvalidUnique from 'components/FormManagement/FormInvalidUnique';
+import { checkUniqueKeys } from '#web-components/utils/form';
 
 import { Formio } from '#web-components/exports/formio';
 import { FormBuilder as FormioFormBuilder, FormioModule } from '#web-components/components/Form';
+import { LATEST_COMPONENT_NAMES } from '#web-components/components/Form/components/FormBuilder';
+import { FormioComponentName } from '#web-components/components/Form/types';
 import { getResourceBundlesFromNamespaces } from '#shared/utils/common';
 import { FORM_RENDERER_NS, REGULATION_NS, SERVER_MESSAGES_NS } from '#shared/constants/common';
 
@@ -27,6 +31,10 @@ const FormBuilderModule = {
   components: createBuilderAndPreviewComponents(FormioModule.components, COMPONENTS_WITH_OLD_VIEW_IN_BUILDER),
 };
 Formio.setBaseUrl(ENVIRONMENT_VARIABLES?.apiUrl || window.location.origin);
+
+const PALETTE_COMPONENT_NAMES = isFeatureEnabled(Feature.mapComponent)
+  ? [...LATEST_COMPONENT_NAMES, FormioComponentName.map]
+  : LATEST_COMPONENT_NAMES;
 
 export default function FormBuilder() {
   const { setValue, getValues } = useFormContext();
@@ -44,7 +52,7 @@ export default function FormBuilder() {
       [FORM_RENDERER_NS, REGULATION_NS],
       ENVIRONMENT_VARIABLES.supportedLanguages,
     ),
-    t: i18n.getFixedT(i18n.language, [FORM_RENDERER_NS, SERVER_MESSAGES_NS]),
+    t: i18n.getFixedT(i18n.language, [FORM_RENDERER_NS, SERVER_MESSAGES_NS, REGULATION_NS]),
     language: i18n.language,
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [i18n, i18n.language]);
@@ -79,6 +87,7 @@ export default function FormBuilder() {
       fileMaxSize={ENVIRONMENT_VARIABLES.digitalDocumentsMaxFileSize}
       fileMaxTotalSize={ENVIRONMENT_VARIABLES.digitalDocumentsMaxTotalFileSize}
       i18n={formI18n}
+      latestComponentNames={PALETTE_COMPONENT_NAMES}
     />
   );
 }

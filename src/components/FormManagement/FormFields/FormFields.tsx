@@ -94,6 +94,40 @@ export default function FormFields({ className, isReadOnly, isEditPage }: FormFi
       />
       {type && type.value === FormType.card && (
         <>
+          <Controller
+            name="icon"
+            control={control}
+            render={({ field }) => (
+              <Input
+                fullWidth
+                name={field.name}
+                value={field.value || ''}
+                onChange={field.onChange}
+                isLabelShrink={!!field.value}
+                error={errors[field.name]}
+                className={clsx(classes.mt6, classes.mb1)}
+                label={t('form.fields.icon')}
+                disabled={isReadOnly}
+              />
+            )}
+          />
+          <Controller
+            name="description"
+            control={control}
+            render={({ field }) => (
+              <Input
+                fullWidth
+                name={field.name}
+                value={field.value || ''}
+                onChange={field.onChange}
+                isLabelShrink={!!field.value}
+                error={errors[field.name]}
+                className={clsx(classes.mt6, classes.mb1)}
+                label={t('form.fields.description')}
+                disabled={isReadOnly}
+              />
+            )}
+          />
           <div className={classes.mt6}>
             <Roles isReadOnly={isReadOnly} />
           </div>

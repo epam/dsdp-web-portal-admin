@@ -4,7 +4,7 @@ const mainConfig = {
   root: true,
   ...builders.base(),
   overrides: [],
-  ignorePatterns: [...builders.baseIgnorePatterns()],
+  ignorePatterns: [...builders.baseIgnorePatterns(), 'src/setupTests.jsx'],
 };
 
 mainConfig.overrides.push({

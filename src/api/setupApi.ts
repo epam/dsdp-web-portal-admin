@@ -42,6 +42,12 @@ export class Api implements ApiInterface {
     };
   }
 
+  private setCsrfToken() {
+    if (!Cookies.get(CSRF_TOKEN)) {
+      Cookies.set(CSRF_TOKEN, uuidv4());
+    }
+  }
+
   // eslint-disable-next-line class-methods-use-this
   errorInterceptor = (response: AjaxError) => {
     if (response.status === 401 && window.location.pathname !== `${APP_URL_PREFIX}${ROUTES.LOGIN}`) {
@@ -64,7 +70,7 @@ export class Api implements ApiInterface {
   }
 
   post$<T = unknown>(appendixUrl: string, body: RequestBody | FormData | string, options?: PostOptions) {
-    Cookies.set(CSRF_TOKEN, uuidv4());
+    this.setCsrfToken();
     let headers = {
       ...this.getHttpHeaders(),
       [`X-${CSRF_TOKEN}`]: Cookies.get(CSRF_TOKEN),
@@ -85,8 +91,7 @@ export class Api implements ApiInterface {
   }
 
   put$<T = unknown>(appendixUrl: string, body: Record<string, unknown> | string, options?: HttpOptions) {
-    Cookies.set(CSRF_TOKEN, uuidv4());
-
+    this.setCsrfToken();
     return ajax<T>({
       url: `${this.baseUrl}/${appendixUrl}`,
       headers: {
@@ -104,7 +109,7 @@ export class Api implements ApiInterface {
   }
 
   delete$(appendixUrl: string, options?: HttpOptions) {
-    Cookies.set(CSRF_TOKEN, uuidv4());
+    this.setCsrfToken();
 
     return ajax({
       url: `${this.baseUrl}/${appendixUrl}`,

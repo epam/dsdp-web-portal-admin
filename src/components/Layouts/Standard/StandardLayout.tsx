@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
+import { getSupportedLanguages } from 'utils/features';
 import { ErrorInfo } from '#shared/types/common';
 import { selectorAsyncActionCriticalErrors } from 'store/asyncAction/selectors';
 import Loader from 'components/Loader';
@@ -33,7 +34,7 @@ export default function StandardLayout({
   const criticalError = useSelector(selectorAsyncActionCriticalErrors);
   const registryTitle = getRegistryTitle(REGISTRY_SETTINGS, i18n);
   const registryTitleFull = getRegistryTitleFull(REGISTRY_SETTINGS, i18n);
-  const languageList = ENVIRONMENT_VARIABLES.supportedLanguages;
+  const languageList = getSupportedLanguages(ENVIRONMENT_VARIABLES.supportedLanguages);
   const authentication = useAuthentication();
 
   const handleChangeLanguage = useCallback((lang: string) => {

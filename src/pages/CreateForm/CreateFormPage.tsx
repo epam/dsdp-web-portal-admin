@@ -19,7 +19,7 @@ import {
   selectForm,
   selectHasConflicts,
 } from 'store/form';
-import { createFieldCopy } from 'utils';
+import { createFieldCopy, stripApiUrl } from 'utils';
 import useVersion from 'hooks/useVersion';
 import useEntityMode from 'hooks/useEntityMode';
 import { getRoutePathWithVersion, isMaster as isMasterVersion } from 'utils/versions';
@@ -62,6 +62,8 @@ export default function CreateFormPage() {
       },
       roles: [],
       showOnCardList: false,
+      icon: '',
+      description: '',
     },
   });
   methods.register('title', isRequiredRules());
@@ -95,11 +97,15 @@ export default function CreateFormPage() {
 
   const onSubmit = useCallback((data: FormDetails) => {
     const {
-      path, title, type, roles, showOnCardList, formSchema, jsonSchemeIsInValid,
+      path, title, type, roles, showOnCardList, icon, description, formSchema, jsonSchemeIsInValid,
     } = data;
     const cardsValue = isFormTypeCard(type.value)
-      ? { roles, showOnCardList }
-      : { roles: [], showOnCardList: false };
+      ? {
+        roles, showOnCardList, icon: stripApiUrl(icon), description,
+      }
+      : {
+        roles: [], showOnCardList: false, icon: '', description: '',
+      };
 
     if (!methods.formState.isValid) {
       return onInvalid();

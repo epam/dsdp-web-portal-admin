@@ -531,6 +531,61 @@ describe('Candidate', () => {
     });
   });
 
+  describe('change types by region', () => {
+    const originalEnvironmentVariables = global.ENVIRONMENT_VARIABLES;
+    const changesWithGroups: VersionsChanges = {
+      ...mockVersionChanges,
+      changedGroups: [{ name: 'group1', title: 'Group 1', status: 'CHANGED' }],
+    };
+
+    afterEach(() => {
+      global.ENVIRONMENT_VARIABLES = originalEnvironmentVariables;
+    });
+
+    it('should render only forms, business processes and i18n changes for az region', () => {
+      global.ENVIRONMENT_VARIABLES = { ...originalEnvironmentVariables, region: 'az' };
+      const mockState = createMockState(mockCandidateDetails, changesWithGroups);
+
+      portalRender(<Candidate />, {
+        preloadedState: mockState,
+      });
+
+      expect(screen.getByText('changedForms')).toBeInTheDocument();
+      expect(screen.getByText('changedBusinessProcesses')).toBeInTheDocument();
+      expect(screen.getByText('changedI18nFiles')).toBeInTheDocument();
+      expect(screen.queryByText('changedGroups')).not.toBeInTheDocument();
+    });
+
+    it('should show no changes message for az region when only hidden change types changed', () => {
+      global.ENVIRONMENT_VARIABLES = { ...originalEnvironmentVariables, region: 'az' };
+      const mockState = createMockState(mockCandidateDetails, {
+        changedForms: [],
+        changedBusinessProcesses: [],
+        changedDataModelFiles: [],
+        changedGroups: [{ name: 'group1', title: 'Group 1', status: 'CHANGED' }],
+        changedI18nFiles: [],
+      });
+
+      portalRender(<Candidate />, {
+        preloadedState: mockState,
+      });
+
+      expect(screen.getByText('text.noChanges')).toBeInTheDocument();
+    });
+
+    it('should render all change types for global region', () => {
+      global.ENVIRONMENT_VARIABLES = { ...originalEnvironmentVariables, region: 'global' };
+      const mockState = createMockState(mockCandidateDetails, changesWithGroups);
+
+      portalRender(<Candidate />, {
+        preloadedState: mockState,
+      });
+
+      expect(screen.getByText('changedForms')).toBeInTheDocument();
+      expect(screen.getByText('changedGroups')).toBeInTheDocument();
+    });
+  });
+
   describe('revert change functionality', () => {
     it('should dispatch revertChangeRequest when revert button is clicked', () => {
       const mockState = createMockState(mockCandidateDetails, mockVersionChanges);

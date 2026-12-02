@@ -1,5 +1,49 @@
 [
   {
+    "name": "Get officer user by username",
+    "id": "keycloakGetOfficerUserByUsernameDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${keycloakGetOfficerUserByUsernameDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Username (required)",
+        "description": "",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "username"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put the user",
+        "type": "String",
+        "value": "userByUsername",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ userByUsername }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
     "name": "Add role to keycloak user",
     "id": "addRoleToKeycloakUser",
     "appliesTo": [
@@ -18,7 +62,7 @@
       },
       {
         "label": "User name",
-      "description": "Keycloak user name",
+        "description": "Keycloak user name",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -106,7 +150,7 @@
       },
       {
         "label": "Message",
-      "description": "Detailed message",
+        "description": "Detailed message",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -119,54 +163,54 @@
     "name":"Check excerpt status",
     "id":"checkExcerptStatusCallActivity",
     "appliesTo":[
-        "bpmn:CallActivity"
+      "bpmn:CallActivity"
     ],
     "properties":[
-        {
-          "label":"Called Process",
-          "type":"Hidden",
-          "editable":false,
-          "value":"check-excerpt-status",
-          "binding":{
-              "type":"property",
-              "name":"calledElement"
-          }
-        },
-        {
-          "label":"Asynchronous Before",
-          "type":"Hidden",
-          "value":true,
-          "editable":false,
-          "binding":{
-              "type":"property",
-              "name":"camunda:asyncBefore"
-          }
-        },
-        {
-          "label":"Input excerpt identifier",
-          "description":"Input excerpt identifier value <br/>${excerptIdentifier)",
-          "type":"String",
-          "binding":{
-              "type":"camunda:in",
-              "target":"excerptIdentifier",
-              "expression":true
-          },
-          "constraints":{
-              "notEmpty":true
-          }
-        },
-        {
-          "label":"Output variable name",
-          "description":"Variable name with excerpt status",
-          "type":"String",
-          "binding":{
-              "type":"camunda:out",
-              "source":"excerptStatus"
-          },
-          "constraints":{
-              "notEmpty":true
-          }
+      {
+        "label":"Called Process",
+        "type":"Hidden",
+        "editable":false,
+        "value":"check-excerpt-status",
+        "binding":{
+          "type":"property",
+          "name":"calledElement"
         }
+      },
+      {
+        "label":"Asynchronous Before",
+        "type":"Hidden",
+        "value":true,
+        "editable":false,
+        "binding":{
+          "type":"property",
+          "name":"camunda:asyncBefore"
+        }
+      },
+      {
+        "label":"Input excerpt identifier",
+        "description":"Input excerpt identifier value <br/>${excerptIdentifier)",
+        "type":"String",
+        "binding":{
+          "type":"camunda:in",
+          "target":"excerptIdentifier",
+          "expression":true
+        },
+        "constraints":{
+          "notEmpty":true
+        }
+      },
+      {
+        "label":"Output variable name",
+        "description":"Variable name with excerpt status",
+        "type":"String",
+        "binding":{
+          "type":"camunda:out",
+          "source":"excerptStatus"
+        },
+        "constraints":{
+          "notEmpty":true
+        }
+      }
     ]
   },
   {
@@ -303,6 +347,922 @@
     ]
   },
   {
+    "name": "Batch creation of entities in data factory",
+    "id": "dataFactoryConnectorBatchCreateDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorBatchCreateDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body(JSON array)",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Batch creation of entities in data factory v2",
+    "id": "dataFactoryConnectorBatchCreateDelegateV2",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorBatchCreateDelegateV2}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Upload type",
+        "description": "Data upload type.",
+        "type": "Dropdown",
+        "value": "LIST",
+        "choices": [
+          {
+            "name": "LIST",
+            "value": "LIST"
+          },
+          {
+            "name": "CSV",
+            "value": "CSV"
+          }
+        ],
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "uploadType"
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Batch Read entities from data factory",
+    "id": "dataFactoryConnectorBatchReadDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorBatchReadDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Resource ids",
+        "description": "Array that contains resource ids",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resourceIds"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Create entity in data factory",
+    "id": "dataFactoryConnectorCreateDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorCreateDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "X-Digital-Signature-Derived source",
+        "description": "Ceph key of document that contains X-Digital-Signature-Derived<br/>(${execution.getVariable(\"secure-sys-var-ref-task-form-data-{taskDefinitionId}\")})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_derived_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Connect to data factory",
+    "id": "dataFactoryConnectorDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Method",
+        "description": "HTTP method.",
+        "type": "Dropdown",
+        "value": "GET",
+        "choices": [
+          {
+            "name": "GET",
+            "value": "GET"
+          },
+          {
+            "name": "POST",
+            "value": "POST"
+          },
+          {
+            "name": "PUT",
+            "value": "PUT"
+          },
+          {
+            "name": "PATCH",
+            "value": "PATCH"
+          }
+        ],
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "methodParameter"
+        }
+      },
+      {
+        "label": "Path",
+        "description": "Path of the data factory resource. (String)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "path"
+        }
+      },
+      {
+        "label": "Request parameters",
+        "description": "Map of the request parameters.",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "X-Digital-Signature-Derived source",
+        "description": "Ceph key of document that contains X-Digital-Signature-Derived<br/>(${execution.getVariable(\"secure-sys-var-ref-task-form-data-{taskDefinitionId}\")})",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_derived_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Delete entity from data factory",
+    "id": "dataFactoryConnectorDeleteDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorDeleteDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Resource id",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "id"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "X-Digital-Signature-Derived source",
+        "description": "Ceph key of document that contains X-Digital-Signature-Derived<br/>(${execution.getVariable(\"secure-sys-var-ref-task-form-data-{taskDefinitionId}\")})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_derived_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Create nested entities in data factory",
+    "id": "dataFactoryConnectorNestedCreateDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorNestedCreateDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "X-Digital-Signature-Derived source",
+        "description": "Ceph key of document that contains X-Digital-Signature-Derived<br/>(${execution.getVariable(\"secure-sys-var-ref-task-form-data-{taskDefinitionId}\")})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_derived_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Update entity in data factory partially",
+    "id": "dataFactoryConnectorPartialUpdateDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorPartialUpdateDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Resource id",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "id"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "X-Digital-Signature-Derived source",
+        "description": "Ceph key of document that contains X-Digital-Signature-Derived<br/>(${execution.getVariable(\"secure-sys-var-ref-task-form-data-{taskDefinitionId}\")})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_derived_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Read entity from data factory",
+    "id": "dataFactoryConnectorReadDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorReadDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Resource id",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "id"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Search for entities in data factory",
+    "id": "dataFactoryConnectorSearchDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorSearchDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type (string with name of the resource)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        }
+      },
+      {
+        "label": "Search variables",
+        "description": "Map of search variables (has to be map)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "searchConditions"
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Update entity in data factory",
+    "id": "dataFactoryConnectorUpdateDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${dataFactoryConnectorUpdateDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Resource id",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "id"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Digital-Signature source",
+        "description": "Ceph key of the document containing X-Digital-Signature<br/>(${sign_submission('signTaskDefinitionId').signatureDocumentId})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_ceph_key"
+        }
+      },
+      {
+        "label": "X-Digital-Signature-Derived source",
+        "description": "Ceph key of document that contains X-Digital-Signature-Derived<br/>(${execution.getVariable(\"secure-sys-var-ref-task-form-data-{taskDefinitionId}\")})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_digital_signature_derived_ceph_key"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
     "name": "Define business process status",
     "id": "defineBusinessProcessStatusDelegate",
     "appliesTo": [
@@ -411,6 +1371,61 @@
         "binding": {
           "type": "camunda:outputParameter",
           "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "System signature by DSO service",
+    "id": "digitalSystemSignatureDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${digitalSystemSignatureDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Payload",
+        "description": "Request body",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token source",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put generated storage key to (transient)",
+        "type": "String",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ system_signature_storage_key }"
         },
         "constraints": {
           "notEmpty": true
@@ -562,6 +1577,74 @@
         },
         "constraints": {
           "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Connect to external system",
+    "id": "externalSystemConnectorDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${externalSystemConnectorDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "External system name",
+        "description": "Name of the target external system",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "systemName"
+        }
+      },
+      {
+        "label": "External system method name",
+        "description": "Name of the target external system method",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "methodName"
+        }
+      },
+      {
+        "label": "Request parameters",
+        "description": "Map of request parameters (has to be map, value can be multivalue separated by comma)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "requestParameters"
+        }
+      },
+      {
+        "label": "Additional request headers",
+        "description": "Map of request headers (has to be map, value can be multivalue separated by comma)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "requestHeaders"
+        }
+      },
+      {
+        "label": "Request payload",
+        "description": "Request body payload",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "payload"
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
         }
       }
     ]
@@ -975,7 +2058,7 @@
       },
       {
         "label": "Role name (Optional)",
-      "description": "Keycloak role name. If not specified, defaults to 'officer'",
+        "description": "Keycloak role name. If not specified, defaults to 'officer'",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -1212,6 +2295,79 @@
     ]
   },
   {
+    "name": "Officer Sign Task",
+    "id": "officerSignTaskTemplate",
+    "appliesTo": [
+      "bpmn:UserTask"
+    ],
+    "properties": [
+      {
+        "label": "Form key",
+        "type": "String",
+        "binding": {
+          "type": "property",
+          "name": "camunda:formKey"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Assignee",
+        "value": "${initiator}",
+        "type": "String",
+        "binding": {
+          "type": "property",
+          "name": "camunda:assignee"
+        }
+      },
+      {
+        "label": "Candidate users",
+        "type": "String",
+        "binding": {
+          "type": "property",
+          "name": "camunda:candidateUsers"
+        }
+      },
+      {
+        "label": "Candidate roles",
+        "type": "String",
+        "binding": {
+          "type": "property",
+          "name": "camunda:candidateGroups"
+        }
+      },
+      {
+        "label": "Form data pre-population",
+        "description": "Value of the form data that will be pre-populated on user form<br/>e.g. ${formData} where formData is a variable with Spin JSON document of form ( S(map, 'application/json') )",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "userTaskInputFormDataPrepopulate"
+        }
+      },
+      {
+        "label": "Form variables",
+        "description": "Form variables that will be accessed by the form",
+        "type": "String",
+        "binding": {
+          "type": "camunda:property",
+          "name": "formVariables"
+        }
+      },
+      {
+        "label": "eSign",
+        "description": "Is task signable",
+        "type": "Hidden",
+        "value": "true",
+        "binding": {
+          "type": "camunda:property",
+          "name": "eSign"
+        }
+      }
+    ]
+  },
+  {
     "name": "[DEPRECATED] Put content to Ceph",
     "id": "putContentToCephDelegate",
     "appliesTo": [
@@ -1230,7 +2386,7 @@
       },
       {
         "label": "Ceph key",
-      "description": "Ceph document id",
+        "description": "Ceph document id",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -1273,7 +2429,7 @@
       },
       {
         "label": "Task definition key",
-      "description": "The task definition id to put form data to",
+        "description": "The task definition id to put form data to",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -1316,7 +2472,7 @@
       },
       {
         "label": "Ceph key",
-      "description": "Ceph document id",
+        "description": "Ceph document id",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -1360,7 +2516,7 @@
       },
       {
         "label": "Task definition key",
-      "description": "The task definition id to read form data from",
+        "description": "The task definition id to read form data from",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -1418,6 +2574,211 @@
     ]
   },
   {
+    "name": "Start business process in another registry",
+    "id": "registryConnectorStartBpDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${registryConnectorStartBpDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Target registry",
+        "description": "Name of the target registry",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "registry"
+        }
+      },
+      {
+        "label": "Business process definition key",
+        "description": "String with business process definition key",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "businessProcessKey"
+        }
+      },
+      {
+        "label": "Start variables",
+        "description": "Map of start variables (has to be map)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "startVariables"
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Read entity from another registry data factory",
+    "id": "registryDataFactoryConnectorReadDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${registryDataFactoryConnectorReadDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Target registry",
+        "description": "Name of the target registry",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "registry"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Resource id",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "id"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "type": "String",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "type": "String",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "Search for entities in another registry data factory",
+    "id": "registryDataFactoryConnectorSearchDelegate",
+    "appliesTo": [
+      "bpmn:ServiceTask"
+    ],
+    "properties": [
+      {
+        "label": "Implementation Type",
+        "type": "Hidden",
+        "value": "${registryDataFactoryConnectorSearchDelegate}",
+        "editable": false,
+        "binding": {
+          "type": "property",
+          "name": "camunda:delegateExpression"
+        }
+      },
+      {
+        "label": "Target registry",
+        "description": "Name of the target registry",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "registry"
+        }
+      },
+      {
+        "label": "Resource",
+        "description": "Resource type (string with name of the resource)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "resource"
+        }
+      },
+      {
+        "label": "Search variables",
+        "description": "Map of search variables (has to be map)",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "searchConditions"
+        }
+      },
+      {
+        "label": "X-Access-Token",
+        "description": "Access token of the user<br/>(${initiator().accessToken or completer('taskDefinitionId').accessToken})",
+        "binding": {
+          "type": "camunda:inputParameter",
+          "name": "x_access_token"
+        },
+        "constraints": {
+          "notEmpty": true
+        }
+      },
+      {
+        "label": "Result variable",
+        "description": "The process variable to put response to (transient)",
+        "value": "response",
+        "binding": {
+          "type": "camunda:outputParameter",
+          "source": "${ response }"
+        }
+      }
+    ]
+  },
+  {
     "name": "Remove role from keycloak user",
     "id": "removeRoleFromKeycloakUser",
     "appliesTo": [
@@ -1436,7 +2797,7 @@
       },
       {
         "label": "User name",
-      "description": "Keycloak user name",
+        "description": "Keycloak user name",
         "type": "String",
         "binding": {
           "type": "camunda:inputParameter",
@@ -1698,44 +3059,44 @@
     "name":"[DEPRECATED] System digital signature",
     "id":"systemDigitalSignatureCallActivity",
     "appliesTo":[
-        "bpmn:CallActivity"
+      "bpmn:CallActivity"
     ],
     "properties":[
-        {
-          "label":"Called Process",
-          "type":"Hidden",
-          "editable":false,
-          "value":"system-signature-bp",
-          "binding":{
-              "type":"property",
-              "name":"calledElement"
-          }
-        },
-        {
-          "label":"Input data",
-          "description":"Input data to sign <br/>${payload)",
-          "type":"String",
-          "binding":{
-              "type":"camunda:in",
-              "target":"dataToSign",
-              "expression": true
-          },
-          "constraints":{
-              "notEmpty":true
-          }
-        },
-        {
-          "label":"Output variable name",
-          "description":"Variable name with system signature key",
-          "type":"String",
-          "binding":{
-              "type":"camunda:out",
-              "source":"system_signature_ceph_key"
-          },
-          "constraints":{
-              "notEmpty":true
-          }
+      {
+        "label":"Called Process",
+        "type":"Hidden",
+        "editable":false,
+        "value":"system-signature-bp",
+        "binding":{
+          "type":"property",
+          "name":"calledElement"
         }
+      },
+      {
+        "label":"Input data",
+        "description":"Input data to sign <br/>${payload)",
+        "type":"String",
+        "binding":{
+          "type":"camunda:in",
+          "target":"dataToSign",
+          "expression": true
+        },
+        "constraints":{
+          "notEmpty":true
+        }
+      },
+      {
+        "label":"Output variable name",
+        "description":"Variable name with system signature key",
+        "type":"String",
+        "binding":{
+          "type":"camunda:out",
+          "source":"system_signature_ceph_key"
+        },
+        "constraints":{
+          "notEmpty":true
+        }
+      }
     ]
   },
   {
@@ -1757,7 +3118,7 @@
       },
       {
         "label": "Validation errors",
-      "description": "Format is { \"field\": \"someField\", \"value\": \"someValue\", \"message\": \"someMessage\"}}",
+        "description": "Format is { \"field\": \"someField\", \"value\": \"someValue\", \"message\": \"someMessage\"}}",
         "binding": {
           "type": "camunda:inputParameter",
           "name": "validationErrors"
@@ -1927,5 +3288,5 @@
         }
       }
     ]
-}
+  }
 ]
